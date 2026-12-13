@@ -9,8 +9,21 @@ const INITIAL = {
 
 function ContactPage() {
   const [fields, setFields] = React.useState(INITIAL);
+  const formRef = React.useRef(null);
+  const focusError = React.useRef(false);
+  const successRef = React.useRef(null);
   const [errors, setErrors] = React.useState({});
   const [status, setStatus] = React.useState('idle'); /* idle | submitting | success | error */
+
+  React.useEffect(() => {
+    if (!focusError.current) return;
+    focusError.current = false;
+    formRef.current?.querySelector('[aria-invalid="true"]')?.focus();
+  }, [errors]);
+
+  React.useEffect(() => {
+    if (status === 'success') successRef.current?.focus();
+  }, [status]);
 
   function set(key, val) {
     setFields(f => ({ ...f, [key]: val }));
@@ -30,7 +43,11 @@ function ContactPage() {
   async function handleSubmit(ev) {
     ev.preventDefault();
     const e = validate();
-    if (Object.keys(e).length) { setErrors(e); return; }
+    if (Object.keys(e).length) {
+      focusError.current = true;
+      setErrors(e);
+      return;
+    }
 
     setStatus('submitting');
     try {
@@ -127,7 +144,7 @@ function ContactPage() {
               {status === 'success' ? (
                 <div className="ct-success">
                   <div className="ct-success-icon">✓</div>
-                  <h2 className="ct-success-hl">Message received.</h2>
+                  <h2 className="ct-success-hl" ref={successRef} tabIndex={-1}>Message received.</h2>
                   <p className="ct-success-body">
                     Thanks for reaching out — we'll be in touch shortly.
                   </p>
@@ -143,7 +160,7 @@ function ContactPage() {
                     form.
                   </p>
 
-                  <form className="ct-form" onSubmit={handleSubmit} noValidate>
+                  <form ref={formRef} className="ct-form" onSubmit={handleSubmit} noValidate>
 
                     <div className="ct-row">
                       <div className="ct-field">
@@ -152,13 +169,16 @@ function ContactPage() {
                         </label>
                         <input
                           id="ct-name"
+                          required
+                          aria-invalid={errors.name ? true : undefined}
+                          aria-describedby={errors.name ? 'ct-name-error' : undefined}
                           className={`ct-input${errors.name ? ' error' : ''}`}
                           type="text"
                           placeholder="First Last"
                           value={fields.name}
                           onChange={e => set('name', e.target.value)}
                         />
-                        {errors.name && <span className="ct-error-msg">{errors.name}</span>}
+                        {errors.name && <span id="ct-name-error" className="ct-error-msg">{errors.name}</span>}
                       </div>
 
                       <div className="ct-field">
@@ -183,12 +203,15 @@ function ContactPage() {
                         </label>
                         <input
                           id="ct-email"
+                          required
+                          aria-invalid={errors.email ? true : undefined}
+                          aria-describedby={errors.email ? 'ct-email-error' : undefined}
                           className={`ct-input${errors.email ? ' error' : ''}`}
                           type="email"
                           value={fields.email}
                           onChange={e => set('email', e.target.value)}
                         />
-                        {errors.email && <span className="ct-error-msg">{errors.email}</span>}
+                        {errors.email && <span id="ct-email-error" className="ct-error-msg">{errors.email}</span>}
                       </div>
 
                       <div className="ct-field">
@@ -197,12 +220,15 @@ function ContactPage() {
                         </label>
                         <input
                           id="ct-phone"
+                          required
+                          aria-invalid={errors.phone ? true : undefined}
+                          aria-describedby={errors.phone ? 'ct-phone-error' : undefined}
                           className={`ct-input${errors.phone ? ' error' : ''}`}
                           type="tel"
                           value={fields.phone}
                           onChange={e => set('phone', e.target.value)}
                         />
-                        {errors.phone && <span className="ct-error-msg">{errors.phone}</span>}
+                        {errors.phone && <span id="ct-phone-error" className="ct-error-msg">{errors.phone}</span>}
                       </div>
                     </div>
 
@@ -224,12 +250,15 @@ function ContactPage() {
                       </label>
                       <textarea
                         id="ct-message"
+                          required
+                          aria-invalid={errors.message ? true : undefined}
+                          aria-describedby={errors.message ? 'ct-message-error' : undefined}
                         className={`ct-textarea${errors.message ? ' error' : ''}`}
                         rows={5}
                         value={fields.message}
                         onChange={e => set('message', e.target.value)}
                       />
-                      {errors.message && <span className="ct-error-msg">{errors.message}</span>}
+                      {errors.message && <span id="ct-message-error" className="ct-error-msg">{errors.message}</span>}
                     </div>
 
                     <label className="ct-check-wrap">
@@ -245,7 +274,7 @@ function ContactPage() {
                     </label>
 
                     {status === 'error' && (
-                      <p className="ct-error-msg" style={{ fontSize: 14 }}>
+                      <p role="alert" className="ct-error-msg" style={{ fontSize: 14 }}>
                         Something went wrong. Please try again or call us at{' '}
                         <a href="tel:5084132043">508.413.2043</a>.
                       </p>

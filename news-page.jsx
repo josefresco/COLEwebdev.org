@@ -5,6 +5,9 @@ const PER_PAGE = 9;
 
 /* Fallback posts used only if the API call fails (CORS, offline, etc.) */
 const FALLBACK_POSTS = [
+  {"id":"lions-district-33-s","link":"https://www.colewebdev.com/a-new-custom-wordpress-website-for-lions-district-33-s/","date":"2026-12-03T00:00:00","title":{"rendered":"A New Custom WordPress Website for Lions District 33-S"},"excerpt":{"rendered":"The new district website makes it easier to find local clubs, upcoming events, and member resources."},"_embedded":{"wp:featuredmedia":[{"source_url":"https://www.colewebdev.com/wp-content/uploads/2026/11/custom-website-design-build-lions-district-33-s.webp"}],"wp:term":[[{"name":"New Website Launch"}]]}},
+  {"id":"godaddy-delegate-access","link":"https://www.colewebdev.com/how-to-give-colewebdev-delegate-access-to-your-godaddy-account/","date":"2026-11-19T00:00:00","title":{"rendered":"How to Give COLEwebdev Delegate Access to Your GoDaddy Account"},"excerpt":{"rendered":"Learn how to give our team access to manage your GoDaddy services while keeping your sign-in private."},"_embedded":{"wp:term":[[{"name":"Resources"}]]}},
+  {"id":"adams-variety","link":"https://www.colewebdev.com/a-custom-wordpress-website-for-adams-variety-in-provincetown/","date":"2026-11-05T00:00:00","title":{"rendered":"A Custom WordPress Website for Adam’s Variety in Provincetown"},"excerpt":{"rendered":"The new website introduces the Provincetown shop and makes its hours, location, and product selection easy to find."},"_embedded":{"wp:term":[[{"name":"New Website Launch"}]]}},
   {
     id: 11151, link: 'https://www.colewebdev.com/a-fresh-look-for-pierce-plumbing-new-logo-website-launch/',
     date: '2026-10-08T09:49:41',

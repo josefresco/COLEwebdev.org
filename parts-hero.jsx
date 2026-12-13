@@ -238,12 +238,28 @@ function CookieBanner() {
 /* ============================================================
    Site Search Modal (Fuse.js, lazy-loaded)
    ============================================================ */
+function keepDialogFocus(event) {
+  if (event.key !== 'Tab') return;
+  const controls = event.currentTarget.querySelectorAll('a[href], button, input');
+  const first = controls[0];
+  const last = controls[controls.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
 function SearchModal({ onClose }) {
   const [query, setQuery] = React.useState('');
-  const [results, setResults] = React.useState([]);
   const [fuse, setFuse] = React.useState(null);
   const [activeIdx, setActiveIdx] = React.useState(0);
   const inputRef = React.useRef(null);
+  const results = React.useMemo(() => fuse && query.trim()
+    ? fuse.search(query).slice(0, 8).map(result => result.item)
+    : [], [fuse, query]);
 
   React.useEffect(() => {
     const init = () => setFuse(new window.Fuse(SEARCH_DATA, { keys: ['title', 'desc', 'category'], threshold: 0.35 }));
@@ -268,8 +284,6 @@ function SearchModal({ onClose }) {
     const q = e.target.value;
     setQuery(q);
     setActiveIdx(0);
-    if (!fuse || !q.trim()) { setResults([]); return; }
-    setResults(fuse.search(q).slice(0, 8).map(r => r.item));
   };
 
   const handleKey = (e) => {
@@ -280,7 +294,7 @@ function SearchModal({ onClose }) {
   };
 
   return (
-    <div className="srch-overlay" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} role="dialog" aria-modal="true" aria-label="Search">
+    <div className="srch-overlay" onKeyDown={keepDialogFocus} onClick={(e) => { if (e.target === e.currentTarget) onClose(); }} role="dialog" aria-modal="true" aria-label="Search">
       <div className="srch-modal">
         <div className="srch-header">
           <div className="srch-input-wrap">
@@ -347,15 +361,36 @@ function Header() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [servicesOpen, setServicesOpen] = React.useState(false);
   const [searchOpen, setSearchOpen] = React.useState(false);
+  const hamburgerRef = React.useRef(null);
+  const mobileCloseRef = React.useRef(null);
+  const searchOpenerRef = React.useRef(null);
 
   const path = window.location.pathname;
   const on = (page) => path.endsWith(page) ? ' is-active' : '';
   const onHome = (path === '/' || path === '' || path.endsWith('index.html')) ? ' is-active' : '';
 
-  const close = () => { setMenuOpen(false); setServicesOpen(false); };
+  const close = () => {
+    setMenuOpen(false);
+    setServicesOpen(false);
+    hamburgerRef.current?.focus();
+  };
+
+  function openSearch(opener) {
+    searchOpenerRef.current = opener;
+    setSearchOpen(true);
+  }
+
+  function dismissDesktopDropdown(event) {
+    if (event.key !== 'Escape') return;
+    const dropdown = event.target.closest('.nav-item-dropdown');
+    if (!dropdown) return;
+    dropdown.dataset.dismissed = 'true';
+    dropdown.querySelector('.nav-link').focus();
+  }
 
   React.useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : '';
+    if (menuOpen) mobileCloseRef.current?.focus();
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
@@ -368,11 +403,19 @@ function Header() {
         <a href="index.html" className="nav-logo" aria-label="COLEwebdev — home">
           <ColeLogo height={32} />
         </a>
-        <div className="nav-links">
+        <div className="nav-links" onKeyDown={dismissDesktopDropdown}
+          onBlur={event => {
+            const dropdown = event.target.closest('.nav-item-dropdown');
+            if (dropdown && !dropdown.contains(event.relatedTarget)) delete dropdown.dataset.dismissed;
+          }}
+          onPointerOver={event => {
+            const dropdown = event.target.closest('.nav-item-dropdown');
+            if (dropdown && !dropdown.contains(event.relatedTarget)) delete dropdown.dataset.dismissed;
+          }}>
           <a className={'nav-link' + onHome} href="index.html">Home</a>
           <div className="nav-item-dropdown">
             <a className={'nav-link' + on('services.html')} href="services.html">Services <span className="caret">▾</span></a>
-            <div className="nav-dropdown nav-dropdown--wide" role="menu">
+            <div className="nav-dropdown nav-dropdown--wide">
               <a href="website-design.html" className="nav-dd-item">
                 <span className="nav-dd-glyph green">◇</span>
                 <div>
@@ -434,7 +477,7 @@ function Header() {
           </div>
           <div className="nav-item-dropdown">
             <a className={'nav-link' + (on('portfolio.html') || on('case-studies.html'))} href="portfolio.html">Portfolio <span className="caret">▾</span></a>
-            <div className="nav-dropdown nav-dropdown--sm" role="menu">
+            <div className="nav-dropdown nav-dropdown--sm">
               <a href="portfolio.html" className="nav-dd-item">
                 <span className="nav-dd-glyph green">◇</span>
                 <div>
@@ -453,7 +496,7 @@ function Header() {
           </div>
           <div className="nav-item-dropdown">
             <a className={'nav-link' + (on('about.html') || on('process.html') || on('testimonials.html'))} href="about.html">About Us <span className="caret">▾</span></a>
-            <div className="nav-dropdown nav-dropdown--sm" role="menu">
+            <div className="nav-dropdown nav-dropdown--sm">
               <a href="about.html" className="nav-dd-item">
                 <span className="nav-dd-glyph green">◇</span>
                 <div>
@@ -480,7 +523,7 @@ function Header() {
           <a className={'nav-link' + on('whitepapers.html')} href="whitepapers.html">Whitepapers</a>
           <div className="nav-item-dropdown">
             <a className={'nav-link' + (on('news.html') || on('social-news.html') || on('newsletter.html'))} href="news.html">News <span className="caret">▾</span></a>
-            <div className="nav-dropdown nav-dropdown--sm" role="menu">
+            <div className="nav-dropdown nav-dropdown--sm">
               <a href="news.html" className="nav-dd-item">
                 <span className="nav-dd-glyph green">◇</span>
                 <div>
@@ -507,7 +550,7 @@ function Header() {
           <a className={'nav-link' + on('contact.html')} href="contact.html">Contact</a>
         </div>
         <div className="nav-cta">
-          <button className="nav-search-btn" onClick={() => setSearchOpen(true)} aria-label="Search site">
+          <button className="nav-search-btn" onClick={event => openSearch(event.currentTarget)} aria-label="Search site">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
               <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" strokeWidth="1.5"/>
               <path d="M10 10L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
@@ -517,6 +560,7 @@ function Header() {
           <a className="btn btn--accent btn--sm" href="contact.html">Start a Project <span className="arrow">→</span></a>
         </div>
         <button
+          ref={hamburgerRef}
           className={'nav-hamburger' + (menuOpen ? ' is-open' : '')}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -528,20 +572,30 @@ function Header() {
 
       {menuOpen && (
         <div className="mobile-menu" onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
-          <div className="mobile-menu-inner">
-            <button className="mobile-menu-close" onClick={close} aria-label="Close menu">
+          <div className="mobile-menu-inner" role="dialog" aria-modal="true" aria-label="Site menu"
+            onKeyDown={event => {
+              if (event.key === 'Escape') close();
+              keepDialogFocus(event);
+            }}>
+            <button ref={mobileCloseRef} className="mobile-menu-close" onClick={close} aria-label="Close menu">
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <line x1="1" y1="1" x2="17" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
                 <line x1="17" y1="1" x2="1" y2="17" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
               </svg>
             </button>
             <nav className="mobile-nav">
+              <button className="mobile-nav-link mobile-nav-toggle" onClick={() => {
+                close();
+                openSearch(hamburgerRef.current);
+              }}>Search site</button>
+              <a className="mobile-nav-link" href="quote.html" onClick={close}>Request a Quote</a>
               <a className="mobile-nav-link" href="index.html" onClick={close}>Home</a>
 
               <div className="mobile-nav-section">
                 <button
                   className={'mobile-nav-link mobile-nav-toggle' + (servicesOpen ? ' is-open' : '')}
                   onClick={() => setServicesOpen(!servicesOpen)}
+                  aria-expanded={servicesOpen}
                 >
                   Services
                   <span className="mobile-nav-caret">▾</span>
@@ -583,7 +637,10 @@ function Header() {
         </div>
       )}
       </header>
-      {searchOpen && <SearchModal onClose={() => setSearchOpen(false)} />}
+      {searchOpen && <SearchModal onClose={() => {
+        setSearchOpen(false);
+        searchOpenerRef.current?.focus();
+      }} />}
     </React.Fragment>);
 }
 

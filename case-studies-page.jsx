@@ -2,6 +2,28 @@
 
 const CASE_STUDIES = [
   {
+    id: 'lions-district-33-s',
+    client: 'Lions District 33-S',
+    location: 'Massachusetts',
+    industry: 'Nonprofit',
+    industryHref: 'cape-cod-nonprofit-web-design.html',
+    glyph: '◇',
+    summary: 'The district needed one place for members to find resources and for prospective volunteers to find a local club. We built a WordPress site with club listings, a categorized events calendar, and a clear path to joining.',
+    ctaLabel: 'Read the full case study',
+    ctaHref: 'https://www.colewebdev.com/a-new-custom-wordpress-website-for-lions-district-33-s/',
+  },
+  {
+    id: 'adams-variety',
+    client: 'Adam’s Variety',
+    location: 'Provincetown, MA',
+    industry: 'Retail',
+    industryHref: 'cape-cod-retail-web-design.html',
+    glyph: '◇',
+    summary: 'The former Adam’s Pharmacy needed to introduce its new identity as a variety store. We built a WordPress site that tells the shop’s story and puts its hours, Commercial Street location, and product selection within easy reach.',
+    ctaLabel: 'Read the full case study',
+    ctaHref: 'https://www.colewebdev.com/a-custom-wordpress-website-for-adams-variety-in-provincetown/',
+  },
+  {
     client: 'Cape Cod Aquatics',
     location: 'South Yarmouth, MA',
     industry: 'Wellness & Fitness',
@@ -103,16 +125,9 @@ const CASE_STUDIES = [
   },
 ];
 
-function CsCard({ study, index }) {
-  const [visible, setVisible] = React.useState(false);
-
-  React.useEffect(() => {
-    const t = setTimeout(() => setVisible(true), index * 40 + 80);
-    return () => clearTimeout(t);
-  }, [index]);
-
+function CsCard({ study }) {
   return (
-    <article className={`cs-card${visible ? ' in' : ''}`}>
+    <article id={study.id} className="cs-card">
       <div className="cs-card-hd">
         <span className="cs-card-glyph" aria-hidden="true">{study.glyph}</span>
         {study.industryHref
@@ -131,6 +146,11 @@ function CsCard({ study, index }) {
 }
 
 function CaseStudiesPage() {
+  React.useEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) target.scrollIntoView();
+  }, []);
+
   return (
     <React.Fragment>
       <Header />
@@ -150,8 +170,8 @@ function CaseStudiesPage() {
       <section className="cs-section">
         <div className="shell">
           <div className="cs-grid">
-            {CASE_STUDIES.map((study, i) => (
-              <CsCard key={study.client} study={study} index={i} />
+            {CASE_STUDIES.map((study) => (
+              <CsCard key={study.client} study={study} />
             ))}
           </div>
 

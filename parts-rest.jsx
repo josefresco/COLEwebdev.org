@@ -287,9 +287,33 @@ function Testimonial() {
 const NEWS_API_URL = 'https://www.colewebdev.com/wp-json/wp/v2/posts';
 const NEWS_THEMES = ['t-coast', 't-tide', 't-sun'];
 const NEWS_FALLBACK = [
-  { t: 't-coast', tag: 'NEW LAUNCH', date: 'Oct 8, 2026', title: 'A Fresh Look for Pierce Plumbing: New Logo & Website Launch', body: 'We’re excited to announce the launch of a brand-new website and logo for Pierce Plumbing, a trusted plumbing company serving Cape Cod.', href: 'https://www.colewebdev.com/a-fresh-look-for-pierce-plumbing-new-logo-website-launch/', img: 'https://www.colewebdev.com/wp-content/uploads/2026/01/COLEwebdev-Website-Launch-Pierce-Plumbing-SM.jpg' },
-  { t: 't-tide', tag: 'NEW LAUNCH', date: 'Sep 24, 2026', title: 'Introducing the New Cape Side Music Website', body: 'Based on Cape Cod, Thom Dutton is an accomplished harpist who shares his love of music through performances, published works, and recordings.', href: 'https://www.colewebdev.com/introducing-the-new-cape-side-music-website/', img: 'https://www.colewebdev.com/wp-content/uploads/2026/09/COLEwebdev-Website-Launch-csm.jpg' },
-  { t: 't-sun', tag: 'RESOURCES', date: 'Sep 11, 2026', title: 'How to Add COLEwebdev as a Delegate User in Network Solutions', body: 'Learn how to securely add COLEwebdev as a delegate user in Network Solutions so our team can manage your website, domain, and DNS without needing your password.', href: 'https://www.colewebdev.com/how-to-add-colewebdev-as-a-delegate-user-in-network-solutions/', img: 'https://www.colewebdev.com/wp-content/uploads/2026/09/add-delegate-user-network-solutions.jpg' },
+  {
+    t: "t-coast",
+    tag: "NEW WEBSITE LAUNCH",
+    date: "Dec 3, 2026",
+    title: "A New Custom WordPress Website for Lions District 33-S",
+    body: "The new district website makes it easier to find local clubs, upcoming events, and member resources.",
+    href: "https://www.colewebdev.com/a-new-custom-wordpress-website-for-lions-district-33-s/",
+    img: "https://www.colewebdev.com/wp-content/uploads/2026/11/custom-website-design-build-lions-district-33-s.webp",
+  },
+  {
+    t: "t-tide",
+    tag: "RESOURCES",
+    date: "Nov 19, 2026",
+    title: "How to Give COLEwebdev Delegate Access to Your GoDaddy Account",
+    body: "Learn how to give our team access to manage your GoDaddy services while keeping your sign-in private.",
+    href: "https://www.colewebdev.com/how-to-give-colewebdev-delegate-access-to-your-godaddy-account/",
+    img: null,
+  },
+  {
+    t: "t-sun",
+    tag: "NEW WEBSITE LAUNCH",
+    date: "Nov 5, 2026",
+    title: "A Custom WordPress Website for Adam’s Variety in Provincetown",
+    body: "The new website introduces the Provincetown shop and makes its hours, location, and product selection easy to find.",
+    href: "https://www.colewebdev.com/a-custom-wordpress-website-for-adams-variety-in-provincetown/",
+    img: null,
+  },
 ];
 
 function newsDecodeHtml(html) {
@@ -318,7 +342,9 @@ function News() {
   React.useEffect(function() {
     fetch(NEWS_API_URL + '?per_page=3&_embed=1')
       .then(function(r) { if (!r.ok) throw new Error(); return r.json(); })
-      .then(function(data) { setItems(data.map(newsMapPost)); })
+      .then(function(data) {
+        if (Array.isArray(data) && data.length) setItems(data.map(newsMapPost));
+      })
       .catch(function() { /* keep fallback */ });
   }, []);
 
@@ -338,8 +364,7 @@ function News() {
             return (
               <article className="news-card" key={i}>
                 <div className={`thumb ${n.t}`}>
-                  <img className="thumb-img" src={n.img} alt={n.title} loading="lazy" />
-                  <span className="ph-label" style={{ position: 'absolute', bottom: 12, left: 12, fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: '0.08em', color: n.t === 't-tide' ? 'rgba(255,255,255,0.7)' : 'var(--muted)' }}>[ ARTICLE HERO ]</span>
+                  {n.img && <img className="thumb-img" src={n.img} alt="" loading="lazy" />}
                 </div>
                 <div className="body">
                   <div className="row">

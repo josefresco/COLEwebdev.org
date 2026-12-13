@@ -41,7 +41,12 @@ const INITIAL = {
 
 function QuotePage() {
   const [form, setForm] = React.useState(INITIAL);
+  const successRef = React.useRef(null);
   const [status, setStatus] = React.useState('idle'); // idle | submitting | success | error
+
+  React.useEffect(() => {
+    if (status === 'success') successRef.current?.focus();
+  }, [status]);
 
   const set = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.value }));
   const setCheck = (k) => (e) => setForm(f => ({ ...f, [k]: e.target.checked }));
@@ -97,7 +102,7 @@ function QuotePage() {
           <div className="shell">
             <div className="rq-success-inner">
               <div className="rq-success-icon">✓</div>
-              <h1 className="rq-success-hl">Quote request received.</h1>
+              <h1 className="rq-success-hl" ref={successRef} tabIndex={-1}>Quote request received.</h1>
               <p className="rq-success-sub">
                 Thanks, {form.name.split(' ')[0] || 'there'}! We'll review your project details and get back to you quickly. If it's urgent, call us at <strong>508.413.2043</strong>.
               </p>
@@ -167,7 +172,7 @@ function QuotePage() {
             </aside>
 
             {/* Form body */}
-            <form className="rq-form" onSubmit={submit} noValidate>
+            <form className="rq-form" onSubmit={submit}>
 
               {/* Section 1: Contact info */}
               <div className="rq-form-section">
@@ -309,7 +314,7 @@ function QuotePage() {
                   <span>Subscribe to our quarterly newsletter — tips, launches, and Cape Cod web news.</span>
                 </label>
                 {status === 'error' && (
-                  <p className="rq-error">Something went wrong — please try again or call us at 508.413.2043.</p>
+                  <p role="alert" className="rq-error">Something went wrong — please try again or call us at 508.413.2043.</p>
                 )}
                 <div className="rq-submit-row">
                   <span className="rq-submit-note">We reply fast</span>

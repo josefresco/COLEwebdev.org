@@ -3,6 +3,7 @@
 window.INDUSTRY_DATA = [
   {
     id: 'nonprofit',
+    caseStudy: { name: 'Lions District 33-S', href: 'case-studies.html#lions-district-33-s' },
     industry: 'Nonprofits',
     slug: 'cape-cod-nonprofit-web-design',
     heroHeadline: 'Cape Cod Nonprofit Web Design',
@@ -436,6 +437,7 @@ window.INDUSTRY_DATA = [
   },
   {
     id: 'retail',
+    caseStudy: { name: 'Adam’s Variety', href: 'case-studies.html#adams-variety' },
     industry: 'Retail',
     slug: 'cape-cod-retail-web-design',
     heroHeadline: 'Cape Cod Retail Web Design',

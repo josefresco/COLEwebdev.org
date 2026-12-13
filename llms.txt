@@ -15,9 +15,10 @@ Google rating: 4.8★ (72+ reviews)
 - [WordPress Websites](https://colewebdev.org/wordpress.html): Custom WordPress themes, lean plugin stack, client-managed content.
 - [Traditional Web Design](https://colewebdev.org/traditional.html): Hand-coded HTML/CSS/JS — maximum performance, zero CMS overhead.
 - [E-Commerce](https://colewebdev.org/ecommerce.html): WooCommerce and Shopify storefronts built to convert.
-- [SEO & Local Search](https://colewebdev.org/seo.html): Local SEO, Google Business Profile, and search strategy for Cape Cod businesses.
+- [SEO Audits & Remediation](https://colewebdev.org/seo.html): Technical SEO audits and fixes for existing websites.
+- [Google Business Profile Optimization](https://colewebdev.org/cape-cod-google-business-profile.html): Profile optimization for Cape Cod businesses.
 - [PPC & Google Ads](https://colewebdev.org/ppc.html): Paid search campaign setup and monthly management with transparent reporting.
-- [Marketing](https://colewebdev.org/marketing.html): SEO, Google Ads, social media, analytics, and lead capture — one local team.
+- [Marketing](https://colewebdev.org/cape-cod-marketing.html): SEO, Google Ads, social media, analytics, and lead capture — one local team.
 - [Branding](https://colewebdev.org/branding.html): Logo, color, print — brand identity that works across every surface.
 - [AI Studio](https://colewebdev.org/ai-apps.html): Booking, intake, and search powered by AI, integrated into existing sites.
 - [AI Engine Optimization (AIEO)](https://colewebdev.org/aieo.html): Structured content, schema, E-E-A-T signals, and citation building to get cited by ChatGPT, Perplexity, Gemini, and Claude.

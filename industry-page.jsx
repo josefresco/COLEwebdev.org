@@ -142,6 +142,14 @@ function IndustryPage() {
         </section>
       )}
 
+      {ind.caseStudy && (
+        <div className="shell">
+          <a className="btn btn--ghost" href={ind.caseStudy.href}>
+            Read the {ind.caseStudy.name} case study <span className="arrow">→</span>
+          </a>
+        </div>
+      )}
+
       {/* Reviews */}
       <section className="ind-reviews">
         <div className="shell">

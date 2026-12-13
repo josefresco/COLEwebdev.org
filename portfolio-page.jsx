@@ -463,7 +463,13 @@ function PortfolioPage() {
             </span>
             <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap' }}>
               <a href="case-studies.html" className="pf-cta" style={{ fontSize: 12 }}>
-                Read case studies <span className="pf-arrow">→</span>
+                All case studies <span className="pf-arrow">→</span>
+              </a>
+              <a href="case-studies.html#lions-district-33-s" className="pf-cta" style={{ fontSize: 12 }}>
+                Lions District 33-S case study <span className="pf-arrow">→</span>
+              </a>
+              <a href="case-studies.html#adams-variety" className="pf-cta" style={{ fontSize: 12 }}>
+                Adam’s Variety case study <span className="pf-arrow">→</span>
               </a>
               <a
                 href="https://www.colewebdev.com/portfolio/"
