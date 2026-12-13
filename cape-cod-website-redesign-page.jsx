@@ -360,6 +360,13 @@ function WebsiteRedesignPage() {
         </div>
       </section>
 
+      <section className="section">
+        <div className="shell">
+          <a className="btn btn--ghost" href="wp-cape-cod-preseason-website-checklist.html">
+            Get the Cape Cod pre-season website checklist <span className="arrow">→</span>
+          </a>
+        </div>
+      </section>
       <NewsletterBanner />
       <Footer />
     </React.Fragment>

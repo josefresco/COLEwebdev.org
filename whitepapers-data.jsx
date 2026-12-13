@@ -461,13 +461,17 @@ window.WHITEPAPERS_DATA = [
     num: '12',
     title: 'How Much Does a Website Cost?',
     subtitle: 'What Drives Price, and How to Think About the Investment',
-    summary: 'A professional website for a small business typically costs between $3,000 and $15,000. Here\'s what drives the price up or down, and how to evaluate whether you\'re getting fair value.',
+    summary: 'Compare website quotes by scope, recurring costs, and launch support. Start with the job your site needs to do and the content you already have.',
     sections: [
+      {
+        heading: "Build a project brief before asking for a quote",
+        body: ["List your must-have pages, who will supply copy and photos, and what customers must be able to do on day one. In our Adam’s Variety project, the scope centered on clear hours, directions, and product information. A shop that needs online checkout adds payments, product data, and order testing. Ask who owns the domain and site, what recurring costs apply, and what launch support is included."],
+      },
       {
         heading: 'The Range: What to Expect',
         body: [
-          'A professionally designed and built small business website typically falls between $3,000 and $15,000, depending on scope, platform, and complexity. A five-page brochure site in hand-coded HTML sits toward the lower end. A custom WordPress site with e-commerce, booking integration, and extensive content sits toward the upper end. These are not budget sites, they\'re business investments designed to generate leads and convert visitors.',
-          'Below $2,000, you\'re in template territory. Freelancers or agencies at this price point are usually working with Squarespace, Wix, or a pre-built WordPress theme with minimal customization. the result looks like a template because it is one; your business gets the same layout as hundreds of others. That\'s not inherently wrong for a startup testing a concept, but it has a ceiling.',
+          'A small informational website and a site with online bookings or payments are different projects. For regional price ranges, see our Cape Cod pricing guide below. Then ask for a written estimate based on your pages, integrations, and launch requirements.',
+          'Separate the one-time build cost from ongoing hosting, software subscriptions, and support. Ask what revisions and launch work are included and what an additional change would cost.',
         ],
       },
       {
@@ -580,6 +584,10 @@ window.WHITEPAPERS_DATA = [
     subtitle: 'Data-Driven Signs It\'s Time, and the Difference Between a Refresh, Redesign, and Rebuild',
     summary: 'The wrong time to redesign is when you\'re bored of how it looks. The right time is when data shows the site is costing you business. Here\'s how to tell the difference.',
     sections: [
+      {
+        heading: "Decide what must change before the season",
+        body: ["Pull last season’s search landing pages and test the top three on a phone. If fixing hours, calls to action, or a broken form solves the problem, assign those updates now. When visitors cannot find core information because of the site structure, plan a redesign. For Lions District 33-S, we organized the new site around its clubs, events, and member resources so visitors could find the right path."],
+      },
       {
         heading: 'Signs You Need a Redesign',
         body: [
@@ -985,6 +993,10 @@ window.WHITEPAPERS_DATA = [
     summary: 'Google Maps is often the first thing a local customer sees when they search for your type of business. Here\'s how the ranking works and what actually moves your position.',
     sections: [
       {
+        heading: "Run a seasonal Google Business Profile check",
+        body: ["Before you reopen, verify regular and special hours, phone, website, category, and booking links. A Provincetown shop that changes its name should update the website and eligible listings together so returning customers recognize the business. Note profile interactions and actual inquiries before and after the cleanup. Google weighs relevance, distance, and prominence, so visibility varies by searcher and location."],
+      },
+      {
         heading: 'How Google Decides Who Shows Up in Maps',
         body: [
           'Google\'s local search algorithm uses three primary factors to decide which businesses appear in the Map Pack (the three-business box that appears at the top of local search results): relevance, distance, and prominence. Relevance is how well your profile matches the search query. Distance is how far the business is from the searcher\'s location. Prominence is how well-known and trusted the business is, based on reviews, links, and content signals.',
@@ -1067,5 +1079,48 @@ window.WHITEPAPERS_DATA = [
       },
     ],
     takeaway: 'WordPress maintenance isn\'t optional once your site handles real business data, customer inquiries, or booking. The cost of proper maintenance is a fraction of the cost of a successful hack or a data loss event. The right question isn\'t "can I afford maintenance?", it\'s "can I afford not to have it?"',
+  },
+  {
+    id: "cape-cod-preseason-website-checklist",
+    num: "27",
+    title: "Is Your Cape Cod Business Website Ready for the 2027 Season?",
+    subtitle: "A pre-season website checklist for Cape Cod businesses",
+    summary: "A pre-season checklist for Cape Cod businesses. Test mobile booking and inquiries, update seasonal hours, and plan website fixes before opening day.",
+    backHref: "resources.html",
+    backLabel: "Free Marketing Resources",
+    printable: true,
+    sections: [
+      {
+        heading: "Test the main task on a phone",
+        body: [
+          "Open your site on a phone using cellular data. Try booking a room, reserving a table, checking pickup details, or requesting an estimate. Complete the test through confirmation and verify that the notification reaches the person handling it."
+        ]
+      },
+      {
+        heading: "Update hours, location, and availability",
+        body: [
+          "Check reopening dates, regular and holiday hours, parking directions, menus, booking availability, and cancellation terms. Update the website and Google Business Profile together. Check that the profile’s website and booking links still reach the right pages."
+        ]
+      },
+      {
+        heading: "Check the pages customers land on",
+        body: [
+          "Use Search Console to find the pages that received clicks during last season. Check the top pages for expired offers, broken links, and a clear next action. Check whether visitors can find the phone number, address, or booking link without searching the menu."
+        ]
+      },
+      {
+        heading: "Set a deadline for fixes and redesigns",
+        body: [
+          "Work back from opening day. Assign an owner and deadline for each issue. Fix broken booking and contact paths first. If the work calls for a redesign, reserve time for writing, photos, redirects, and checkout or form testing before the new site goes live."
+        ]
+      },
+      {
+        heading: "Retest after launch",
+        body: [
+          "Repeat the mobile test after publishing. Record test bookings and inquiries separately from genuine leads. During the season, review inquiries, bookings, and organic search clicks against the same period last year where data is available."
+        ]
+      }
+    ],
+    takeaway: "Write down your opening date and test one customer journey today. Give each fix an owner, and repeat the test before you announce the season."
   },
 ];

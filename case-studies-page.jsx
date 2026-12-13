@@ -9,6 +9,7 @@ const CASE_STUDIES = [
     industryHref: 'cape-cod-nonprofit-web-design.html',
     glyph: '◇',
     summary: 'The district needed one place for members to find resources and for prospective volunteers to find a local club. We built a WordPress site with club listings, a categorized events calendar, and a clear path to joining.',
+    visitorBenefit: 'Prospective volunteers can start with Join a Club. Members can head directly to district events, leadership contacts, and newsletters.',
     ctaLabel: 'Read the full case study',
     ctaHref: 'https://www.colewebdev.com/a-new-custom-wordpress-website-for-lions-district-33-s/',
   },
@@ -20,6 +21,7 @@ const CASE_STUDIES = [
     industryHref: 'cape-cod-retail-web-design.html',
     glyph: '◇',
     summary: 'The former Adam’s Pharmacy needed to introduce its new identity as a variety store. We built a WordPress site that tells the shop’s story and puts its hours, Commercial Street location, and product selection within easy reach.',
+    visitorBenefit: 'Returning customers can see how the old pharmacy became a variety store, while first-time visitors can find hours and directions before heading to Commercial Street.',
     ctaLabel: 'Read the full case study',
     ctaHref: 'https://www.colewebdev.com/a-custom-wordpress-website-for-adams-variety-in-provincetown/',
   },
@@ -138,6 +140,7 @@ function CsCard({ study }) {
       <h3 className="cs-card-title">{study.client}</h3>
       <div className="cs-card-loc">{study.location}</div>
       <p className="cs-card-summary">{study.summary}</p>
+      {study.visitorBenefit && <p className="cs-card-summary">{study.visitorBenefit}</p>}
       <a href={study.ctaHref} target="_blank" rel="noopener" className="cs-card-cta">
         {study.ctaLabel} <span className="arrow">→</span>
       </a>

@@ -23,8 +23,7 @@ function ResourcesPage() {
           <span className="eyebrow">Free Resources</span>
           <h1 className="res-hero-hl">Marketing checklists for Cape Cod small businesses.</h1>
           <p className="res-hero-sub">
-            Ten printable, one-page PDF checklists covering the marketing fundamentals we see small
-            business owners struggle with most — SEO, AI search, local citations, analytics, ads, and more.
+            A pre-season website checklist and ten printable PDFs on SEO, AI search, local citations, analytics, and ads.
             No email required.
           </p>
         </div>
@@ -33,6 +32,12 @@ function ResourcesPage() {
       <section className="res-section">
         <div className="shell">
           <div className="res-grid">
+            <div className="res-card">
+              <span className="res-card-glyph" aria-hidden="true">↻</span>
+              <h3 className="res-card-title">Cape Cod Pre-Season Website Checklist</h3>
+              <p className="res-card-desc">Test your booking, contact, and local search details before opening day.</p>
+              <a href="wp-cape-cod-preseason-website-checklist.html" className="res-card-cta">Read or print the checklist <span className="arrow">→</span></a>
+            </div>
             {CHECKLISTS.map((c) => (
               <div key={c.slug} className="res-card">
                 <span className="res-card-glyph" aria-hidden="true">{c.glyph}</span>

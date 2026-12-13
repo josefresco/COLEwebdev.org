@@ -96,6 +96,7 @@ const SERVICE_LINKS = [
    Site search data — all indexed pages
    ============================================================ */
 const SEARCH_DATA = [
+  { title: 'Cape Cod Pre-Season Website Checklist', desc: 'Opening-day checks for mobile booking, forms, hours, and Google Business Profile.', category: 'Resources', href: 'wp-cape-cod-preseason-website-checklist.html' },
   { title: 'Home', desc: 'COLEwebdev — Cape Cod web design since 2006.', category: 'Company', href: 'index.html' },
   { title: 'Services', desc: 'Full overview of web design, SEO, hosting, and AI services.', category: 'Company', href: 'services.html' },
   { title: 'Contact', desc: 'Start a project or ask a question.', category: 'Company', href: 'contact.html' },

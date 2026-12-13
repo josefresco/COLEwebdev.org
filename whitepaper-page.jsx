@@ -1,21 +1,25 @@
 /* global React, ReactDOM */
 
 const WP_RELATED_LINKS = {
+  'cape-cod-preseason-website-checklist': [
+    { text: 'Cape Cod Website Redesign', href: 'cape-cod-website-redesign.html' },
+    { text: 'Google Business Profile Optimization', href: 'cape-cod-google-business-profile.html' },
+  ],
   'what-web-design-does':    [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Our Process', href: 'process.html' }],
   'investment-value':        [{ text: 'Request a Quote', href: 'quote.html' }, { text: 'Website Design + Build', href: 'website-design.html' }],
   'diy-vs-pro':              [{ text: 'WordPress Design', href: 'wordpress.html' }, { text: 'Traditional Design', href: 'traditional.html' }, { text: 'Request a Quote', href: 'quote.html' }],
   'three-types':             [{ text: 'WordPress Design', href: 'wordpress.html' }, { text: 'Traditional Design', href: 'traditional.html' }, { text: 'E-Commerce', href: 'ecommerce.html' }],
   'seven-golden-rules':      [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Our Process', href: 'process.html' }],
-  'five-principles':         [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'SEO & Local Search', href: 'seo.html' }],
+  'five-principles':         [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Google Business Profile Optimization', href: 'cape-cod-google-business-profile.html' }],
   'seven-cs':                [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Cape Cod Marketing', href: 'cape-cod-marketing.html' }],
   'faq-guide':               [{ text: 'Our Services', href: 'services.html' }, { text: 'Contact Us', href: 'contact.html' }],
   'how-to-choose':           [{ text: 'Our Process', href: 'process.html' }, { text: 'Portfolio', href: 'portfolio.html' }, { text: 'Contact Us', href: 'contact.html' }],
   'what-makes-good-website': [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Our Process', href: 'process.html' }],
   'google-ads-guide':        [{ text: 'PPC & Google Ads', href: 'ppc.html' }, { text: 'Cape Cod Marketing', href: 'cape-cod-marketing.html' }],
-  'website-cost':            [{ text: 'Request a Quote', href: 'quote.html' }, { text: 'Website Design + Build', href: 'website-design.html' }],
+  'website-cost':            [{ text: 'Cape Cod pricing ranges on COLEwebdev.com', href: 'https://www.colewebdev.com/what-is-the-average-cost-of-a-web-designer/' }, { text: 'Request a Quote', href: 'quote.html' }, { text: 'Website Design + Build', href: 'website-design.html' }],
   'web-design-expensive':    [{ text: 'Request a Quote', href: 'quote.html' }, { text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Our Process', href: 'process.html' }],
   'how-long-website':        [{ text: 'Our Process', href: 'process.html' }, { text: 'Request a Quote', href: 'quote.html' }],
-  'when-to-redesign':        [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Request a Quote', href: 'quote.html' }],
+  'when-to-redesign':        [{ text: 'Cape Cod Website Redesign', href: 'cape-cod-website-redesign.html' }, { text: 'Pre-season website checklist', href: 'wp-cape-cod-preseason-website-checklist.html' }, { text: 'Request a Quote', href: 'quote.html' }],
   'website-vs-social':       [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Cape Cod Marketing', href: 'cape-cod-marketing.html' }],
   'wordpress-vs-squarespace':[{ text: 'WordPress Design', href: 'wordpress.html' }, { text: 'Request a Quote', href: 'quote.html' }],
   'design-vs-development':   [{ text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Our Process', href: 'process.html' }],
@@ -25,7 +29,7 @@ const WP_RELATED_LINKS = {
   'shopify-vs-woocommerce':  [{ text: 'E-Commerce', href: 'ecommerce.html' }, { text: 'WordPress Design', href: 'wordpress.html' }, { text: 'Request a Quote', href: 'quote.html' }],
   'core-web-vitals':         [{ text: 'WordPress Speed Optimization', href: 'wordpress-speed.html' }, { text: 'WordPress Design', href: 'wordpress.html' }, { text: 'Hosting + Care Plans', href: 'hosting.html' }],
   'website-accessibility':   [{ text: 'Web Accessibility (WCAG)', href: 'web-accessibility.html' }, { text: 'Website Design + Build', href: 'website-design.html' }, { text: 'Contact Us', href: 'contact.html' }],
-  'google-maps-ranking':     [{ text: 'SEO & Local Search', href: 'seo.html' }, { text: 'Cape Cod Marketing', href: 'cape-cod-marketing.html' }, { text: 'Request a Quote', href: 'quote.html' }],
+  'google-maps-ranking':     [{ text: 'Google’s local ranking guidance', href: 'https://support.google.com/business/answer/7091' }, { text: 'SEO & Local Search', href: 'seo.html' }, { text: 'Cape Cod Marketing', href: 'cape-cod-marketing.html' }, { text: 'Request a Quote', href: 'quote.html' }],
   'wordpress-maintenance':   [{ text: 'Hosting + Care Plans', href: 'hosting.html' }, { text: 'Updates & Maintenance', href: 'updates.html' }, { text: 'WordPress Design', href: 'wordpress.html' }],
 };
 
@@ -180,6 +184,11 @@ function WhitepaperPage() {
             {/* Article */}
             <article className="wpa-article">
               <p className="wpa-summary">{wp.summary}</p>
+              {wp.printable && (
+                <button className="btn btn--ghost wpa-print-button" onClick={() => window.print()}>
+                  Print checklist
+                </button>
+              )}
 
               {images && images.infographic && (
                 <figure className="wpa-infographic">

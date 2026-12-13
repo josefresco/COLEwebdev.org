@@ -197,6 +197,9 @@ function IndustryPage() {
             <p className="ind-cta-sub">Free consultation, written quote, no obligation. We have been building for Cape Cod {ind.industry.toLowerCase()} since 2006.</p>
             <div className="ind-cta-related">
                 <span className="ind-cta-related-label">Also:</span>
+                {ind.seasonalChecklist && (
+                  <a href="wp-cape-cod-preseason-website-checklist.html" className="ind-cta-related-link">Pre-season website checklist →</a>
+                )}
                 {ind.relatedIndustries && ind.relatedIndustries.map(function(r) {
                   return (
                     <a key={r.name} href={r.href} className="ind-cta-related-link">{r.name} →</a>

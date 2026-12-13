@@ -82,6 +82,7 @@ window.INDUSTRY_DATA = [
   },
   {
     id: 'hospitality',
+    seasonalChecklist: true,
     industry: 'Hospitality',
     slug: 'cape-cod-hospitality-web-design',
     heroHeadline: 'Cape Cod Hospitality Web Design',
@@ -437,6 +438,7 @@ window.INDUSTRY_DATA = [
   },
   {
     id: 'retail',
+    seasonalChecklist: true,
     caseStudy: { name: 'Adam’s Variety', href: 'case-studies.html#adams-variety' },
     industry: 'Retail',
     slug: 'cape-cod-retail-web-design',
